@@ -191,6 +191,11 @@ class TransactionService
             })
             ->when($filters->beginDate && $filters->endDate, function ($query) use ($filters) {
                 $query->whereBetween('date', [$filters->beginDate, $filters->endDate]);
+            })
+            ->when($filters->type ?? null, function ($query, $type) {
+                $query->whereHas('category', function ($query) use ($type) {
+                    $query->where('type', $type);
+                });
             });
     }
 

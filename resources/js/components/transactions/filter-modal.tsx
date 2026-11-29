@@ -26,14 +26,16 @@ export interface TransactionFilters {
     categories?: number[];
     beginDate?: string;
     endDate?: string;
-    tags?: number[]
+    tags?: number[];
+    type?: string;
 }
 
 export function TransactionFilterModal({ isOpen, onCloseModal }: Props) {
-    const { filters, categories, tags, errors } = usePage<{
+    const { filters, categories, tags, errors, types } = usePage<{
         filters?: TransactionFilters;
         categories: Category[];
         tags: Tag[];
+        types: SelectOptions[]
     }>().props;
 
     return (
@@ -200,6 +202,21 @@ export function TransactionFilterModal({ isOpen, onCloseModal }: Props) {
                                             </Badge>
                                         )}
                                     />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="type">Tipo</Label>
+
+                                    <Select
+                                        name="type"
+                                        placeholder="Selecione..."
+                                        value={filters?.type}
+                                        options={types.map((type) => ({
+                                            label: type.label,
+                                            value: type.value,
+                                        }))}
+                                    />
+
+                                    <InputError className="mt-2" message={errors.type} />
                                 </div>
                                 <div className="flex items-center justify-end gap-4">
                                     <Button

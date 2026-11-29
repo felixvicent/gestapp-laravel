@@ -16,6 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { getContrastColor } from '@/helpers/color';
 import { DialogForm } from '@/components/_general/dialog-form';
 import { TransactionForm } from '@/components/transactions/form';
+import {index} from "@/actions/App/Http/Controllers/TransactionController";
 
 interface CountTransactionData {
     total_revenue: number;
@@ -59,6 +60,12 @@ export default function Transactions({ transactions, count }: Props) {
         router.delete(destroy(selectedTransactionToDelete.id).url, {
             preserveScroll: true,
             onSuccess: () => setSelectedTransactionToDelete(null),
+        });
+    }
+
+    function handleCategoryTypeFilter(type: string){
+        router.get(index().url, {
+            type: !filters.type ? type : null
         });
     }
 
@@ -128,11 +135,17 @@ export default function Transactions({ transactions, count }: Props) {
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="sm:flex sm:flex-row sm:items-center sm:justify-between flex flex-col-reverse gap-2">
                     <div className="flex gap-4 justify-between items-center">
-                        <div className="flex-1 bg-lime-500/20 border-lime-500 border rounded-md px-2 py-1 text-lime-500 text-sm flex flex-col">
+                        <div
+                            className="flex-1 bg-lime-500/20 border-lime-500 border rounded-md px-2 py-1 text-lime-500 text-sm flex flex-col"
+                            onClick={() => handleCategoryTypeFilter('REVENUE')}
+                        >
                             <span className="text-xs">Receita</span>
                             <strong>{formatCurrency(count.total_revenue)}</strong>
                         </div>
-                        <div className="flex-1 bg-red-500/20 border-red-500 border rounded-md px-2 py-1 text-red-500 text-sm flex flex-col">
+                        <div
+                            className="flex-1 bg-red-500/20 border-red-500 border rounded-md px-2 py-1 text-red-500 text-sm flex flex-col"
+                            onClick={() => handleCategoryTypeFilter('EXPENSE')}
+                        >
                             <span className="text-xs">Despesa</span>
                             <strong>{formatCurrency(count.total_expense)}</strong>
                         </div>

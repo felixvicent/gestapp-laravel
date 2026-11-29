@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DTOs\Categories\CategoryDTO;
 use App\DTOs\Tags\TagDTO;
 use App\DTOs\Transactions\TransactionFilterDTO;
+use App\Enums\CategoryType;
 use App\Enums\TransactionPeriod;
 use App\Exceptions\ResourceNotFoundException;
 use App\Http\Requests\Transaction\FilterTransactionRequest;
@@ -27,6 +28,12 @@ class TransactionController extends Controller
             'count' => $this->transactionService->getCountData($request->user(), $filters),
             'categories' => $request->user()->categories()->get()->map(fn ($category) => CategoryDTO::fromModel($category)),
             'tags' => $request->user()->tags()->get()->map(fn ($tag) => TagDTO::fromModel($tag)),
+            'types' => collect(CategoryType::cases())
+                ->map(fn ($type) => [
+                    'value' => $type->value,
+                    'label' => $type->label(),
+                ])
+                ->values(),
             'filters' => $filters,
         ]);
     }
