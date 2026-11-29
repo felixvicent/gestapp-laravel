@@ -2,7 +2,6 @@
 
 namespace App\DTOs\Transactions;
 
-use App\Enums\TransactionPeriod;
 use Illuminate\Http\Request;
 
 readonly class TransactionFilterDTO
@@ -13,8 +12,8 @@ readonly class TransactionFilterDTO
         public ?float $minValue,
         public ?string $beginDate,
         public ?string $endDate,
-        public array $categories = [],
-        public array $tags = [],
+        public array $categories,
+        public array $tags,
         public ?string $type,
     ) {}
 

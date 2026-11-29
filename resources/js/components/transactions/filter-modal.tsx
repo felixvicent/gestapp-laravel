@@ -215,8 +215,6 @@ export function TransactionFilterModal({ isOpen, onCloseModal }: Props) {
                                             value: type.value,
                                         }))}
                                     />
-
-                                    <InputError className="mt-2" message={errors.type} />
                                 </div>
                                 <div className="flex items-center justify-end gap-4">
                                     <Button

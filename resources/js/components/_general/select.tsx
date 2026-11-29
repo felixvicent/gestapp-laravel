@@ -13,7 +13,7 @@ interface SelectOptions {
 }
 
 interface Props {
-    value?: string;
+    value?: string | null;
     name?: string;
     placeholder?: string;
     options: SelectOptions[];
@@ -27,7 +27,7 @@ export function Select({
     onChange,
 }: Props) {
     return (
-        <SelectBase name={name} defaultValue={value} onValueChange={onChange}>
+        <SelectBase name={name} defaultValue={value ?? undefined} onValueChange={onChange}>
             <SelectTrigger className="mt-1 w-full">
                 <SelectValue placeholder={placeholder} />
             </SelectTrigger>
