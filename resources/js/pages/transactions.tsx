@@ -126,16 +126,16 @@ export default function Transactions({ transactions, count }: Props) {
         <>
             <Head title="Transações" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="flex items-center justify-between">
-                    <div className="flex gap-4">
-                        <div className="bg-lime-500/20 border-lime-500 border rounded-md px-2 py-1 text-lime-500 text-sm flex flex-col">
+                <div className="sm:flex sm:flex-row sm:items-center sm:justify-between flex flex-col-reverse gap-2">
+                    <div className="flex gap-4 justify-between items-center">
+                        <div className="flex-1 bg-lime-500/20 border-lime-500 border rounded-md px-2 py-1 text-lime-500 text-sm flex flex-col">
                             <span className="text-xs">Receita</span>
                             <strong>{formatCurrency(count.total_revenue)}</strong>
                         </div>
-                        <div className="bg-red-500/20 border-red-500 border rounded-md px-2 py-1 text-red-500 text-sm flex flex-col">
+                        <div className="flex-1 bg-red-500/20 border-red-500 border rounded-md px-2 py-1 text-red-500 text-sm flex flex-col">
                             <span className="text-xs">Despesa</span>
                             <strong>{formatCurrency(count.total_expense)}</strong>
-                        </div><div></div>
+                        </div>
                     </div>
                     {!isEmpty && (
                         <div className="flex items-center justify-end gap-4">
