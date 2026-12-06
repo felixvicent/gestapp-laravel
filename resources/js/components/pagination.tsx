@@ -13,26 +13,43 @@ interface Props {
     nextPageUrl: string | null;
     links: PaginatedDataLink[];
     lastPage: number;
+    onPageChange?: (page: number) => void;
 }
 export function Pagination({
     prevPageUrl,
     links,
     nextPageUrl,
     lastPage,
+    onPageChange,
 }: Props) {
     if (lastPage <= 1) return;
+
+    const activeLinkPage: number = links.find((link) => link.active)?.page ?? 0;
+
     return (
         <PaginationContent>
             {prevPageUrl && (
                 <PaginationItem>
-                    <PaginationPrevious href={prevPageUrl} />
+                    <PaginationPrevious
+                        href={onPageChange ? undefined : (prevPageUrl ?? '#')}
+                        onClick={() =>
+                            onPageChange
+                                ? onPageChange(activeLinkPage - 1)
+                                : undefined
+                        }
+                    />
                 </PaginationItem>
             )}
             {generatePagination(links).map((link) => (
                 <PaginationItem key={link.label}>
                     <PaginationLink
                         isActive={link.active}
-                        href={link.url ?? '#'}
+                        href={onPageChange ? undefined : (link.url ?? '#')}
+                        onClick={() =>
+                            onPageChange
+                                ? onPageChange(link.page ?? 0)
+                                : undefined
+                        }
                     >
                         {link.label}
                     </PaginationLink>
@@ -40,7 +57,14 @@ export function Pagination({
             ))}
             {nextPageUrl && (
                 <PaginationItem>
-                    <PaginationNext href={nextPageUrl} />
+                    <PaginationNext
+                        href={onPageChange ? undefined : (nextPageUrl ?? '#')}
+                        onClick={() =>
+                            onPageChange
+                                ? onPageChange(activeLinkPage + 1)
+                                : undefined
+                        }
+                    />
                 </PaginationItem>
             )}
         </PaginationContent>

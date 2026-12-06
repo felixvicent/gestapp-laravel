@@ -4,10 +4,9 @@ import {
     ChartTooltipContent,
 } from '@/components/ui/chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Bar, BarChart, CartesianGrid, Line, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { formatCurrency } from '@/helpers/format';
 import { usePage } from '@inertiajs/react';
-import { DashboardFilter } from '@/types/dashboard-filter';
 import { CategoryType } from '@/types/category-type';
 
 interface TransactionLineGraphDTO {
@@ -16,7 +15,12 @@ interface TransactionLineGraphDTO {
 }
 
 const chartConfig = {};
-export function MonthlyTransactionsGraph() {
+
+interface Props {
+    handleClick: (month: number) => void;
+}
+
+export function MonthlyTransactionsGraph({ handleClick }: Props) {
     const { transactionByMonth } = usePage<{
         transactionByMonth: TransactionLineGraphDTO[];
     }>().props;
@@ -53,7 +57,11 @@ export function MonthlyTransactionsGraph() {
                     <BarChart
                         accessibilityLayer
                         data={transactionByMonth}
+                        dataKey="month"
                         margin={{ left: 12, right: 12 }}
+                        onClick={(state) => {
+                            handleClick(Number(state.activeLabel));
+                        }}
                     >
                         <CartesianGrid vertical={false} />
                         <XAxis

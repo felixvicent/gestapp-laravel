@@ -35,7 +35,7 @@ interface Props {
 }
 
 export function MultiSelect({
-    options = [],
+    options,
     value = [],
     onValueChange,
     name = 'select',
@@ -90,7 +90,7 @@ export function MultiSelect({
                                     className="flex items-center gap-1 rounded-md border border-neutral-700 bg-neutral-800 px-2 py-1 text-sm font-medium text-neutral-400 hover:bg-neutral-700"
                                     onClick={() => toggleOption(option.value)}
                                 >
-                                    {!!render ? render(option) : option.label}
+                                    {render ? render(option) : option.label}
                                     <X className="size-3" />
                                 </div>
                             ))}
@@ -142,9 +142,7 @@ export function MultiSelect({
                                             )}
                                         </div>
 
-                                        {!!render
-                                            ? render(option)
-                                            : option.label}
+                                        {render ? render(option) : option.label}
                                     </CommandItem>
                                 );
                             })}

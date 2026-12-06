@@ -1,10 +1,6 @@
 import { TransactionByTag as TransactionByTagType } from '@/pages/dashboard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
-} from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip } from '@/components/ui/chart';
 import {
     Bar,
     BarChart,
@@ -20,9 +16,10 @@ import { getContrastColor } from '@/helpers/color';
 interface Props {
     title: string;
     transactions: TransactionByTagType[];
+    handleClick: (tagId: number) => void;
 }
 
-export function TransactionByTag({ title, transactions }: Props) {
+export function TransactionByTag({ title, transactions, handleClick }: Props) {
     return (
         <Card>
             <CardHeader className="items-center border-b pb-0">
@@ -35,6 +32,14 @@ export function TransactionByTag({ title, transactions }: Props) {
                         data={transactions}
                         layout="vertical"
                         margin={{ right: 64 }}
+                        onClick={(state) => {
+                            if (state?.activeIndex == null) return;
+
+                            const item =
+                                transactions[Number(state.activeIndex)];
+
+                            handleClick(item.tag_id);
+                        }}
                     >
                         <CartesianGrid horizontal={false} />
                         <YAxis

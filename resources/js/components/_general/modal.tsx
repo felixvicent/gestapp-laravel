@@ -5,18 +5,25 @@ import { ReactNode } from 'react';
 interface Props {
     isOpen: boolean;
     onClose: () => void;
-    form: ReactNode;
+    children: ReactNode;
     title?: string;
+    contentClassName?: string;
 }
 
-export function DialogForm({ isOpen, onClose, form, title }: Props) {
+export function Modal({
+    isOpen,
+    onClose,
+    children,
+    title,
+    contentClassName = 'sm:max-w-sm',
+}: Props) {
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="sm:max-w-sm">
+            <DialogContent className={contentClassName}>
                 <div className="space-y-6">
                     <Heading title={title ?? ''} variant="small" />
 
-                    {form}
+                    {children}
                 </div>
             </DialogContent>
         </Dialog>

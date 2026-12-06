@@ -2,21 +2,21 @@ import { Form, usePage } from '@inertiajs/react';
 import {
     store,
     update,
-} from '@/actions/App/Http/Controllers/TransactionController';
+} from '@/actions/App/Http/Controllers/Transactions/TransactionController';
 import { Category } from '@/types/category';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import InputError from '@/components/input-error';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { Transaction } from '@/types/transaction';
 import { Select } from '@/components/_general/select';
 import { MultiSelect } from '@/components/_general/multi-select';
 import { Tag } from '@/types/tag';
 import { Badge } from '@/components/ui/badge';
 import { getContrastColor } from '@/helpers/color';
-import {Checkbox} from "@/components/ui/checkbox";
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface Props {
     transaction?: Transaction | null;
@@ -70,10 +70,12 @@ export function TransactionForm({ transaction, onCancel }: Props) {
                     </div>
 
                     {!isEditing && (
-                        <div className="gap-2 flex items-center">
+                        <div className="flex items-center gap-2">
                             <Checkbox
                                 id="isInstallments"
-                                onCheckedChange={() => setIsInstallments(!isInstallments)}
+                                onCheckedChange={() =>
+                                    setIsInstallments(!isInstallments)
+                                }
                                 checked={isInstallments}
                             />
                             <Label htmlFor="isInstallments">Parcelado</Label>
@@ -94,7 +96,10 @@ export function TransactionForm({ transaction, onCancel }: Props) {
                                 step="1"
                             />
 
-                            <InputError className="mt-2" message={errors.value} />
+                            <InputError
+                                className="mt-2"
+                                message={errors.value}
+                            />
                         </div>
                     )}
 
@@ -123,7 +128,10 @@ export function TransactionForm({ transaction, onCancel }: Props) {
                             required
                             type="date"
                             placeholder="Data da transação"
-                            defaultValue={transaction?.date.toString() ?? new Date().toISOString().split('T')[0]}
+                            defaultValue={
+                                transaction?.date.toString() ??
+                                new Date().toISOString().split('T')[0]
+                            }
                         />
 
                         <InputError className="mt-2" message={errors.date} />

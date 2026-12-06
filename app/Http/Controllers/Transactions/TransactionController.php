@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Transactions;
 
 use App\DTOs\Categories\CategoryDTO;
 use App\DTOs\Tags\TagDTO;
 use App\DTOs\Transactions\TransactionFilterDTO;
 use App\Enums\CategoryType;
-use App\Enums\TransactionPeriod;
 use App\Exceptions\ResourceNotFoundException;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Transaction\FilterTransactionRequest;
 use App\Http\Requests\Transaction\StoreTransactionRequest;
 use App\Http\Requests\Transaction\UpdateTransactionRequest;

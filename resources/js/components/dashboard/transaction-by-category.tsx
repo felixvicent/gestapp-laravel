@@ -12,9 +12,14 @@ import { getChartColor } from '@/lib/chart-colors';
 interface Props {
     title: string;
     transactions: TransactionByCategoryType[];
+    handleClick: (categoryId: number) => void;
 }
 
-export function TransactionByCategory({ title, transactions }: Props) {
+export function TransactionByCategory({
+    title,
+    transactions,
+    handleClick,
+}: Props) {
     return (
         <Card className="flex flex-col">
             <CardHeader className="items-center border-b pb-0">
@@ -76,6 +81,9 @@ export function TransactionByCategory({ title, transactions }: Props) {
                             nameKey="category"
                             innerRadius={60}
                             strokeWidth={5}
+                            onClick={(data) => {
+                                handleClick(data.payload.category_id);
+                            }}
                         >
                             {transactions.map((item, index) => (
                                 <Cell

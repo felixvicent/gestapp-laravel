@@ -3,9 +3,8 @@ import { tags } from '@/routes';
 import { PaginatedData } from '@/types/pagination';
 import { Tag } from '@/types/tag';
 import { Button } from '@/components/ui/button';
-import { Filter, Plus } from 'lucide-react';
 import { ColumnProps, Table } from '@/components/_general/table';
-import { DialogForm } from '@/components/_general/dialog-form';
+import { Modal } from '@/components/_general/modal';
 import { useState } from 'react';
 import { TagForm } from '@/components/tags/form';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +12,7 @@ import { DropdownMenu } from '@/components/_general/dropdown-menu';
 import { DeleteDialog } from '@/components/delete-dialog';
 import { destroy } from '@/routes/tags';
 import { getContrastColor } from '@/helpers/color';
+import {Plus} from "lucide-react";
 
 interface Props {
     tags: PaginatedData<Tag>;
@@ -107,17 +107,16 @@ export default function Tags({ tags }: Props) {
                 />
             </div>
 
-            <DialogForm
+            <Modal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                title={!!selectedTagToUpdate ? 'Editar tag' : 'Criar tag'}
-                form={
-                    <TagForm
-                        onCancel={() => setIsModalOpen(false)}
-                        tag={selectedTagToUpdate}
-                    />
-                }
-            />
+                title={selectedTagToUpdate ? 'Editar tag' : 'Criar tag'}
+            >
+                <TagForm
+                    onCancel={() => setIsModalOpen(false)}
+                    tag={selectedTagToUpdate}
+                />
+            </Modal>
 
             <DeleteDialog
                 isOpen={!!selectedTagToDelete}

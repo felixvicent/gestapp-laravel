@@ -26,7 +26,7 @@ export function DropdownMenu({ options }: Props) {
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-                {options.map((option, index) => (
+                {options.map((option) => (
                     <DropdownMenuItem
                         onClick={option.onClick}
                         variant={option.variant ?? 'default'}

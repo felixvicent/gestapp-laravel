@@ -86,7 +86,7 @@ class TransactionService
     public function getAmountByPeriodAndCategory(User $user, DashboardFilterDTO $filter, CategoryType $type): Collection|\Illuminate\Support\Collection
     {
         return $user->transactions()
-            ->selectRaw('SUM(value) as value, categories.name as name')
+            ->selectRaw('SUM(value) as value, categories.name as name, categories.id as category_id')
             ->leftJoin('categories', 'transactions.category_id', '=', 'categories.id')
             ->whereBetween('date', [$filter->beginDate, $filter->endDate])
             ->where('categories.type', $type)
@@ -98,13 +98,13 @@ class TransactionService
     public function getTransactionsByTags(User $user, DashboardFilterDTO $filter, CategoryType $type): Collection|\Illuminate\Support\Collection
     {
         return $user->transactions()
-            ->selectRaw('SUM(value) as value, tags.name as tag, tags.color as color')
+            ->selectRaw('SUM(value) as value, tags.name as tag, tags.color as color, tags.id as tag_id')
             ->join('tag_transaction', 'transactions.id', '=', 'tag_transaction.transaction_id')
             ->leftJoin('tags', 'tag_transaction.tag_id', '=', 'tags.id')
             ->join('categories', 'transactions.category_id', '=', 'categories.id')
             ->whereBetween('date', [$filter->beginDate, $filter->endDate])
             ->where('categories.type', $type)
-            ->groupBy('tags.name', 'tags.color')
+            ->groupBy('tags.name', 'tags.color', 'tags.id')
             ->get()
             ->map(fn ($item) => DashboardTransactionByTagDTO::from($item));
     }

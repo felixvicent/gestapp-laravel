@@ -11,7 +11,7 @@ import { parseCategoryType } from '@/helpers/parse';
 import { SelectOptions } from '@/types/select-options';
 import { DeleteDialog } from '@/components/delete-dialog';
 import { destroy } from '@/routes/categories';
-import { DialogForm } from '@/components/_general/dialog-form';
+import { Modal } from '@/components/_general/modal';
 import { CategoryForm } from '@/components/categories/form';
 
 interface Props {
@@ -103,21 +103,20 @@ export default function Categories({ categories, types }: Props) {
                 />
             </div>
 
-            <DialogForm
+            <Modal
                 isOpen={isModalOpen}
                 onClose={handleModalClose}
                 title={
-                    !!selectedCategoryToUpdate
+                    selectedCategoryToUpdate
                         ? 'Editar categoria'
                         : 'Criar categoria'
                 }
-                form={
-                    <CategoryForm
-                        onCancel={handleModalClose}
-                        category={selectedCategoryToUpdate}
-                    />
-                }
-            />
+            >
+                <CategoryForm
+                    onCancel={handleModalClose}
+                    category={selectedCategoryToUpdate}
+                />
+            </Modal>
 
             <DeleteDialog
                 isOpen={!!selectedCategoryToDelete}

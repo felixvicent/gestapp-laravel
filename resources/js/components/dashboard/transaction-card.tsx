@@ -16,14 +16,15 @@ interface Props {
     title: string;
     variation: TransactionVariation;
     type: CategoryType;
+    onClick: () => void;
 }
 
-export function TransactionCard({ title, variation, type }: Props) {
+export function TransactionCard({ title, variation, type, onClick }: Props) {
     const increased = variation.variation != null && variation.variation > 0;
     const isGood = type === 'EXPENSE' ? !increased : increased;
 
     return (
-        <Card className="@container/card">
+        <Card className="@container/card cursor-pointer" onClick={onClick}>
             <CardHeader>
                 <CardDescription>{title}</CardDescription>
                 <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">

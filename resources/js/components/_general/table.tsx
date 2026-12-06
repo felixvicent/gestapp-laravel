@@ -20,12 +20,21 @@ export interface ColumnProps<T> {
 
 interface Props<T> {
     columns: ColumnProps<T>[];
-    data: PaginatedData<T>;
+    data?: PaginatedData<T>;
     emptyProps?: EmptyProps;
+    onPageChange?: (page: number) => void;
 }
 
-export function Table<T>({ columns, data, emptyProps }: Props<T>) {
-    if (data.data.length === 0) return <Empty {...emptyProps} />;
+export function Table<T>({
+    columns,
+    data,
+    emptyProps,
+    onPageChange,
+}: Props<T>) {
+    const isEmpty = data?.data.length === 0;
+
+    if (isEmpty) return <Empty {...emptyProps} />;
+
     return (
         <>
             <TableShadcn className="overflow-hidden rounded-lg">
@@ -42,7 +51,7 @@ export function Table<T>({ columns, data, emptyProps }: Props<T>) {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {data.data.map((item, index) => (
+                    {data?.data.map((item, index) => (
                         <TableRow key={index}>
                             {columns.map((column) => (
                                 <TableCell
@@ -59,14 +68,17 @@ export function Table<T>({ columns, data, emptyProps }: Props<T>) {
                     ))}
                 </TableBody>
             </TableShadcn>
-            <div className="flex items-center justify-end">
-                <Pagination
-                    links={data.links}
-                    prevPageUrl={data.prev_page_url}
-                    nextPageUrl={data.next_page_url}
-                    lastPage={data.last_page}
-                />
-            </div>
+            {!!data && (
+                <div className="flex items-center justify-end">
+                    <Pagination
+                        links={data!.links}
+                        prevPageUrl={data!.prev_page_url}
+                        nextPageUrl={data!.next_page_url}
+                        lastPage={data!.last_page}
+                        onPageChange={onPageChange}
+                    />
+                </div>
+            )}
         </>
     );
 }
